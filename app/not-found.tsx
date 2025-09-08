@@ -3,6 +3,12 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import css from "./Home.module.css";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Edit Profile",
+  description: "Edit your user details and settings",
+};
 
 const NotFound = () => {
   const router = useRouter();
