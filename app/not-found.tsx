@@ -1,31 +1,23 @@
-"use client";
+import NotFoundClient from "./NotFoundClient";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import css from "./Home.module.css";
-// import { Metadata } from "next";
-
-// export const metadata: Metadata = {
-//   title: "Edit Profile",
-//   description: "Edit your user details and settings",
-// };
-
-const NotFound = () => {
-  const router = useRouter();
-
-  useEffect(() => {
-    const timer = setTimeout(() => router.push("/"), 5000);
-    return () => clearTimeout(timer);
-  }, [router]);
-
-  return (
-    <div>
-      <h1 className={css.title}>404 - Page not found</h1>
-      <p className={css.description}>
-        Sorry, the page you are looking for does not exist.
-      </p>
-    </div>
-  );
+export const metadata = {
+  title: "404 - Page not found",
+  description: "Sorry, the page you are looking for does not exist.",
+  openGraph: {
+    title: "404 - Page not found",
+    description: "Sorry, the page you are looking for does not exist.",
+    url: "https://08-zustand-gules-mu.vercel.app/404",
+    images: [
+      {
+        url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+        width: 1200,
+        height: 630,
+        alt: "404 - Page not found",
+      },
+    ],
+  },
 };
 
-export default NotFound;
+export default function NotFound() {
+  return <NotFoundClient />;
+}
