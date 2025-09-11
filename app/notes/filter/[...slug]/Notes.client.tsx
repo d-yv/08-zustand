@@ -7,18 +7,20 @@ import { fetchNotes } from "@/lib/api";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import Pagination from "@/components/Pagination/Pagination";
 import NoteList from "@/components/NoteList/NoteList";
-import Modal from "@/components/Modal/Modal";
-import NoteForm from "@/components/NoteForm/NoteForm";
+// import Modal from "@/components/Modal/Modal";
+// import NoteForm from "@/components/NoteForm/NoteForm";
+import { useRouter } from "next/navigation";
 
-type NoteListClientProps = {tag?:string}
+type NoteListClientProps = { tag?: string };
 
 export default function NoteListClient({ tag }: NoteListClientProps) {
   const [searchText, setSearchText] = useState("");
   const [debouncedText] = useDebounce(searchText, 500);
   const [page, setPage] = useState(1);
-  const [isModalOpen, setModalOpen] = useState(false);
-  const openModal = () => setModalOpen(true);
-  const closeModal = () => setModalOpen(false);
+  const router = useRouter();
+  // const [isModalOpen, setModalOpen] = useState(false);
+  // const openModal = () => setModalOpen(true);
+  // const closeModal = () => setModalOpen(false);
 
   useEffect(() => {
     setPage(1);
@@ -43,7 +45,10 @@ export default function NoteListClient({ tag }: NoteListClientProps) {
             onPageChange={setPage}
           />
         )}
-        <button className={css.button} onClick={openModal}>
+        <button
+          className={css.button}
+          onClick={() => router.push("/notes/action/create")}
+        >
           Create note +
         </button>
       </header>
@@ -58,11 +63,11 @@ export default function NoteListClient({ tag }: NoteListClientProps) {
           <NoteList notes={data.notes} />
         )}
 
-        {isModalOpen && (
+        {/* {isModalOpen && (
           <Modal onClose={closeModal}>
             <NoteForm onClose={closeModal} />
           </Modal>
-        )}
+        )} */}
       </main>
     </div>
   );
